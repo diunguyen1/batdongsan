@@ -1,0 +1,12 @@
+# Ignore nested Git repos and Python artifacts
+*/.git/
+.git/
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.swp
+*.swo
+*.DS_Store
+# Ignore user-specific editor settings if desired
+.vscode/

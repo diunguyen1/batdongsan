@@ -1,0 +1,1 @@
+streamlit run btapcuoiky_nhóm7.py

@@ -1,0 +1,61 @@
+SOURCES = {
+    "batdongsan": {
+        "name": "Batdongsan.com.vn",
+        "base_url": "https://batdongsan.com.vn",
+        "start_urls": [
+            "https://batdongsan.com.vn/nha-dat-ban",
+            "https://batdongsan.com.vn/nha-dat-ban/p2",
+            "https://batdongsan.com.vn/nha-dat-ban/p3",
+            "https://batdongsan.com.vn/nha-dat-ban/p4",
+            "https://batdongsan.com.vn/nha-dat-ban/p5",
+            "https://batdongsan.com.vn/nha-dat-ban/p6",
+        ],
+        "method": "jina_markdown_fallback",
+    },
+    "nhatot": {
+        "name": "Nha Tot",
+        "base_url": "https://www.nhatot.com",
+        "api_url": "https://gateway.chotot.com/v1/public/ad-listing",
+        "method": "chotot_public_api",
+    },
+    "alonhadat": {
+        "name": "Alonhadat",
+        "base_url": "https://alonhadat.com.vn",
+        "start_urls": [
+            "https://alonhadat.com.vn/can-ban-nha-dat",
+            "https://alonhadat.com.vn/can-ban-nha-dat/ha-noi",
+            "https://alonhadat.com.vn/can-ban-nha-dat/ho-chi-minh",
+            "https://alonhadat.com.vn/can-ban-nha-dat/da-nang",
+            "https://alonhadat.com.vn/can-ban-nha-dat/binh-duong",
+            "https://alonhadat.com.vn/can-ban-nha-dat/dong-nai",
+            "https://alonhadat.com.vn/can-ban-nha-dat/ba-ria-vung-tau",
+            "https://alonhadat.com.vn/can-ban-nha-dat/quang-ninh",
+            "https://alonhadat.com.vn/can-ban-nha-dat/khanh-hoa",
+            "https://alonhadat.com.vn/can-ban-nha-dat/can-tho",
+            "https://alonhadat.com.vn/can-ban-nha-dat/hai-phong",
+        ],
+        "method": "html",
+    },
+    "muaban": {
+        "name": "Muaban.net",
+        "base_url": "https://muaban.net",
+        "start_urls": [
+            "https://muaban.net/bat-dong-san",
+            "https://muaban.net/bat-dong-san/ban-nha",
+        ],
+        "method": "html_or_jina_if_available",
+    },
+    "mogi": {
+        "name": "Mogi.vn",
+        "base_url": "https://mogi.vn",
+        "start_urls": [
+            "https://mogi.vn/mua-nha-dat",
+            "https://mogi.vn/mua-nha-dat?cp=2",
+            "https://mogi.vn/mua-nha-dat?cp=3",
+            "https://mogi.vn/mua-nha-dat?cp=4",
+            "https://mogi.vn/mua-nha-dat?cp=5",
+            "https://mogi.vn/mua-nha-dat?cp=6",
+        ],
+        "method": "html",
+    },
+}
