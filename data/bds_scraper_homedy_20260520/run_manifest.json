@@ -1,0 +1,65 @@
+{
+  "generated_at": "2026-05-20T16:25:16.770521+00:00",
+  "total_records": 144,
+  "sources": {
+    "homedy": {
+      "records": 144,
+      "status": "partial",
+      "method": "html",
+      "field_fill": {
+        "title": {
+          "count": 144,
+          "rate": 1.0
+        },
+        "price_text": {
+          "count": 144,
+          "rate": 1.0
+        },
+        "price_vnd": {
+          "count": 129,
+          "rate": 0.8958
+        },
+        "area_m2": {
+          "count": 144,
+          "rate": 1.0
+        },
+        "address": {
+          "count": 144,
+          "rate": 1.0
+        },
+        "province": {
+          "count": 144,
+          "rate": 1.0
+        },
+        "district": {
+          "count": 144,
+          "rate": 1.0
+        },
+        "property_type": {
+          "count": 144,
+          "rate": 1.0
+        },
+        "posted_at": {
+          "count": 140,
+          "rate": 0.9722
+        },
+        "posted_date": {
+          "count": 131,
+          "rate": 0.9097
+        },
+        "posted_week": {
+          "count": 131,
+          "rate": 0.9097
+        },
+        "url": {
+          "count": 144,
+          "rate": 1.0
+        },
+        "description": {
+          "count": 144,
+          "rate": 1.0
+        }
+      }
+    }
+  }
+}

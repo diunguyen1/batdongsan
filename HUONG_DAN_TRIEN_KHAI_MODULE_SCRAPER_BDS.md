@@ -11,6 +11,7 @@ Module dùng để lấy mẫu tin rao bất động sản từ các website:
 - `alonhadat`
 - `muaban`
 - `mogi`
+- `homedy`
 
 Dữ liệu được chuẩn hóa về cùng schema và xuất ra CSV/JSON để dùng cho phân tích, huấn luyện mô hình hoặc kiểm tra cấu trúc dữ liệu crawler.
 
@@ -96,6 +97,8 @@ Các file quan trọng:
 Mỗi bản ghi có các trường:
 
 ```text
+listing_id
+content_hash
 source
 title
 price_text
@@ -106,6 +109,8 @@ province
 district
 property_type
 posted_at
+posted_date
+posted_week
 url
 description
 scraped_at
@@ -113,9 +118,14 @@ scraped_at
 
 Ý nghĩa:
 
+- `listing_id`: khóa phân biệt tin rao ổn định, ưu tiên ID từ URL/API và fallback sang hash.
+- `content_hash`: hash nội dung chuẩn hóa để phát hiện trùng khi URL hoặc ID nguồn thay đổi.
 - `price_text`: giữ nguyên giá dạng text gốc.
 - `price_vnd`: giá quy đổi sơ bộ sang VND nếu parser đọc được.
 - `area_m2`: diện tích mét vuông nếu parser đọc được.
+- `posted_at`: thời điểm đăng gốc đã chuẩn hóa nếu nguồn trả timestamp, hoặc chuỗi gốc nếu chỉ có text.
+- `posted_date`: ngày đăng dạng `YYYY-MM-DD`, dùng để gom dữ liệu theo tuần/thời gian.
+- `posted_week`: tuần ISO dạng `YYYY-Www`, dùng trực tiếp cho phân tích giá theo tuần.
 - `scraped_at`: thời điểm lấy dữ liệu theo UTC.
 
 ## 7. Cơ chế từng nguồn

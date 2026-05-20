@@ -2,7 +2,7 @@
 
 Ngày test: 2026-05-20
 
-Module được tạo để lấy mẫu dữ liệu tin rao từ 5 website trong file `danh_sach_5_san_bds_viet_nam.md`.
+Module được tạo để lấy mẫu dữ liệu tin rao từ các website bất động sản trong file `danh_sach_5_san_bds_viet_nam.md` và các nguồn public bổ sung đã kiểm tra được.
 
 ## Vị trí module
 
@@ -25,13 +25,14 @@ python run_bds_scraper.py --limit 50 --output-dir data/bds_scraper_samples
 
 | Nguồn | Phương thức | Kết quả | Ghi chú |
 |---|---|---:|---|
-| Batdongsan.com.vn | Direct request + fallback `r.jina.ai` Markdown | 50/50 | Request trực tiếp bị Cloudflare 403; fallback đọc được nội dung công khai và parser lấy từ Markdown. |
+| Batdongsan.com.vn | Direct request + fallback `r.jina.ai` Markdown | 45/50 | Request trực tiếp bị Cloudflare 403; fallback đọc được nội dung công khai và parser lấy từ Markdown. |
 | Nhà Tốt | API công khai `gateway.chotot.com/v1/public/ad-listing?cg=1000` | 50/50 | Category `cg=1000` trả dữ liệu bất động sản từ hệ sinh thái Chợ Tốt/Nhà Tốt. |
 | Alonhadat | HTML parser | 50/50 | Trang trả HTML trực tiếp, có `article.property-item` và schema.org fields. |
 | Muaban.net | HTML/API thử nghiệm + fallback `r.jina.ai` | 0/50 | Direct request và API candidate bị Cloudflare 403; fallback chỉ trả nội dung category/article, không có listing card. Module không tạo dữ liệu giả. |
 | Mogi.vn | HTML parser | 50/50 | Trang trả HTML trực tiếp, parser đọc `div.prop-info`. |
+| Homedy | HTML parser | 144/150 | Trang trả HTML trực tiếp, parser đọc `div.product-item`, có `data-id`, giá, diện tích, địa chỉ và thời gian đăng dạng tương đối. |
 
-Tổng dữ liệu thực lấy được: 200 bản ghi.
+Tổng dữ liệu thực lấy được trong lần chạy 2026-05-20T15:35Z: 195 bản ghi. Dedupe không phát hiện trùng `listing_id` hoặc `content_hash`.
 
 ## File dữ liệu mẫu đã lưu
 
@@ -60,7 +61,9 @@ Mỗi bản ghi được chuẩn hóa về các trường:
 
 | Trường | Ý nghĩa |
 |---|---|
-| `source` | Mã nguồn dữ liệu: `batdongsan`, `nhatot`, `alonhadat`, `muaban`, `mogi`. |
+| `listing_id` | Mã phân biệt tin rao ổn định theo nguồn: ưu tiên ID trích từ URL/API, fallback sang hash URL/nội dung. |
+| `content_hash` | Hash nội dung chuẩn hóa từ source, title, giá, diện tích và khu vực; dùng để phát hiện tin trùng khi URL thay đổi. |
+| `source` | Mã nguồn dữ liệu: `batdongsan`, `nhatot`, `alonhadat`, `muaban`, `mogi`, `homedy`. |
 | `title` | Tiêu đề tin rao. |
 | `price_text` | Giá dạng text gốc trên website/API. |
 | `price_vnd` | Giá quy đổi sơ bộ sang VND nếu parser đọc được. |
@@ -70,6 +73,8 @@ Mỗi bản ghi được chuẩn hóa về các trường:
 | `district` | Quận/huyện nếu tách được. |
 | `property_type` | Loại tin/loại bất động sản nếu xác định được. |
 | `posted_at` | Ngày đăng hoặc timestamp gốc nếu có. |
+| `posted_date` | Ngày đăng chuẩn hóa dạng `YYYY-MM-DD` nếu nguồn cung cấp đủ dữ liệu; dùng để gom nhóm theo tuần/thời gian. |
+| `posted_week` | Tuần ISO dạng `YYYY-Www`, dùng trực tiếp cho phân tích giá theo khu vực theo tuần. |
 | `url` | URL chi tiết tin rao. |
 | `description` | Mô tả ngắn/body nếu nguồn trả về. |
 | `scraped_at` | Thời điểm scraper ghi nhận dữ liệu theo UTC. |

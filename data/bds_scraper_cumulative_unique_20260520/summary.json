@@ -1,0 +1,35 @@
+{
+  "generated_at": "2026-05-20T16:26:09.235484+00:00",
+  "input_records": 1507,
+  "unique_records": 831,
+  "removed_duplicates": 676,
+  "duplicate_reasons": {
+    "content_hash": 159,
+    "listing_id": 515,
+    "url": 2
+  },
+  "input_batches": {
+    "bds_scraper_samples": 200,
+    "bds_scraper_real_20260520_2230": 195,
+    "bds_scraper_real_20260520_extra_100": 380,
+    "bds_scraper_real_20260520_extra_150": 588,
+    "bds_scraper_homedy_20260520": 144
+  },
+  "unique_by_source": {
+    "batdongsan": 128,
+    "nhatot": 200,
+    "alonhadat": 160,
+    "mogi": 199,
+    "homedy": 144
+  },
+  "posted_date_by_source": {
+    "nhatot": 150,
+    "alonhadat": 110,
+    "homedy": 131
+  },
+  "posted_week_by_source": {
+    "nhatot": 150,
+    "alonhadat": 110,
+    "homedy": 131
+  }
+}

@@ -1,0 +1,391 @@
+[
+  {
+    "source": "batdongsan",
+    "requested_limit": 150,
+    "collected": 138,
+    "status": "partial",
+    "method": "jina_markdown_fallback",
+    "urls_tested": [
+      {
+        "url": "https://batdongsan.com.vn/nha-dat-ban",
+        "status_code": 403,
+        "bytes": 5633,
+        "mode": "direct"
+      },
+      {
+        "url": "https://r.jina.ai/http://r.jina.ai/http://https://batdongsan.com.vn/nha-dat-ban",
+        "status_code": 200,
+        "bytes": 66797,
+        "mode": "jina"
+      },
+      {
+        "url": "https://batdongsan.com.vn/nha-dat-ban/p2",
+        "status_code": 403,
+        "bytes": 5663,
+        "mode": "direct"
+      },
+      {
+        "url": "https://r.jina.ai/http://r.jina.ai/http://https://batdongsan.com.vn/nha-dat-ban/p2",
+        "status_code": 200,
+        "bytes": 68603,
+        "mode": "jina"
+      },
+      {
+        "url": "https://batdongsan.com.vn/nha-dat-ban/p3",
+        "status_code": 403,
+        "bytes": 5641,
+        "mode": "direct"
+      },
+      {
+        "url": "https://r.jina.ai/http://r.jina.ai/http://https://batdongsan.com.vn/nha-dat-ban/p3",
+        "status_code": 200,
+        "bytes": 69487,
+        "mode": "jina"
+      },
+      {
+        "url": "https://batdongsan.com.vn/nha-dat-ban/p4",
+        "status_code": 403,
+        "bytes": 5663,
+        "mode": "direct"
+      },
+      {
+        "url": "https://r.jina.ai/http://r.jina.ai/http://https://batdongsan.com.vn/nha-dat-ban/p4",
+        "status_code": 200,
+        "bytes": 63369,
+        "mode": "jina"
+      },
+      {
+        "url": "https://batdongsan.com.vn/nha-dat-ban/p5",
+        "status_code": 403,
+        "bytes": 5641,
+        "mode": "direct"
+      },
+      {
+        "url": "https://r.jina.ai/http://r.jina.ai/http://https://batdongsan.com.vn/nha-dat-ban/p5",
+        "status_code": 200,
+        "bytes": 62886,
+        "mode": "jina"
+      },
+      {
+        "url": "https://batdongsan.com.vn/nha-dat-ban/p6",
+        "status_code": 403,
+        "bytes": 5663,
+        "mode": "direct"
+      },
+      {
+        "url": "https://r.jina.ai/http://r.jina.ai/http://https://batdongsan.com.vn/nha-dat-ban/p6",
+        "status_code": 200,
+        "bytes": 69099,
+        "mode": "jina"
+      },
+      {
+        "url": "https://batdongsan.com.vn/nha-dat-ban/p7",
+        "status_code": 403,
+        "bytes": 5641,
+        "mode": "direct"
+      },
+      {
+        "url": "https://r.jina.ai/http://r.jina.ai/http://https://batdongsan.com.vn/nha-dat-ban/p7",
+        "status_code": 200,
+        "bytes": 62588,
+        "mode": "jina"
+      },
+      {
+        "url": "https://batdongsan.com.vn/nha-dat-ban/p8",
+        "status_code": 403,
+        "bytes": 5641,
+        "mode": "direct"
+      },
+      {
+        "url": "https://r.jina.ai/http://r.jina.ai/http://https://batdongsan.com.vn/nha-dat-ban/p8",
+        "status_code": 200,
+        "bytes": 449,
+        "mode": "jina"
+      },
+      {
+        "url": "https://batdongsan.com.vn/nha-dat-ban/p9",
+        "status_code": 403,
+        "bytes": 5663,
+        "mode": "direct"
+      },
+      {
+        "url": "https://r.jina.ai/http://r.jina.ai/http://https://batdongsan.com.vn/nha-dat-ban/p9",
+        "status_code": 200,
+        "bytes": 535,
+        "mode": "jina"
+      },
+      {
+        "url": "https://batdongsan.com.vn/nha-dat-ban/p10",
+        "status_code": 403,
+        "bytes": 5644,
+        "mode": "direct"
+      },
+      {
+        "url": "https://r.jina.ai/http://r.jina.ai/http://https://batdongsan.com.vn/nha-dat-ban/p10",
+        "status_code": 200,
+        "bytes": 450,
+        "mode": "jina"
+      },
+      {
+        "url": "https://batdongsan.com.vn/nha-dat-ban/p11",
+        "status_code": 403,
+        "bytes": 5644,
+        "mode": "direct"
+      },
+      {
+        "url": "https://r.jina.ai/http://r.jina.ai/http://https://batdongsan.com.vn/nha-dat-ban/p11",
+        "status_code": 200,
+        "bytes": 63351,
+        "mode": "jina"
+      },
+      {
+        "url": "https://batdongsan.com.vn/nha-dat-ban/p12",
+        "status_code": 403,
+        "bytes": 5644,
+        "mode": "direct"
+      },
+      {
+        "url": "https://r.jina.ai/http://r.jina.ai/http://https://batdongsan.com.vn/nha-dat-ban/p12",
+        "status_code": 200,
+        "bytes": 536,
+        "mode": "jina"
+      }
+    ],
+    "notes": [
+      "Direct requests returned Cloudflare 403 in this workspace.",
+      "Use r.jina.ai Markdown fallback to collect public listing snippets."
+    ],
+    "started_at": "2026-05-20T15:55:07.767757+00:00",
+    "finished_at": "2026-05-20T15:56:48.136916+00:00"
+  },
+  {
+    "source": "nhatot",
+    "requested_limit": 150,
+    "collected": 150,
+    "status": "ok",
+    "method": "chotot_public_api",
+    "urls_tested": [
+      {
+        "url": "https://gateway.chotot.com/v1/public/ad-listing?cg=1000&limit=20&o=0&st=s%2Ck",
+        "status_code": 200,
+        "bytes": 99739
+      },
+      {
+        "url": "https://gateway.chotot.com/v1/public/ad-listing?cg=1000&limit=20&o=20&st=s%2Ck",
+        "status_code": 200,
+        "bytes": 95350
+      },
+      {
+        "url": "https://gateway.chotot.com/v1/public/ad-listing?cg=1000&limit=20&o=40&st=s%2Ck",
+        "status_code": 200,
+        "bytes": 103480
+      },
+      {
+        "url": "https://gateway.chotot.com/v1/public/ad-listing?cg=1000&limit=20&o=60&st=s%2Ck",
+        "status_code": 200,
+        "bytes": 102604
+      },
+      {
+        "url": "https://gateway.chotot.com/v1/public/ad-listing?cg=1000&limit=20&o=80&st=s%2Ck",
+        "status_code": 200,
+        "bytes": 96487
+      },
+      {
+        "url": "https://gateway.chotot.com/v1/public/ad-listing?cg=1000&limit=20&o=100&st=s%2Ck",
+        "status_code": 200,
+        "bytes": 100747
+      },
+      {
+        "url": "https://gateway.chotot.com/v1/public/ad-listing?cg=1000&limit=20&o=120&st=s%2Ck",
+        "status_code": 200,
+        "bytes": 104024
+      },
+      {
+        "url": "https://gateway.chotot.com/v1/public/ad-listing?cg=1000&limit=20&o=140&st=s%2Ck",
+        "status_code": 200,
+        "bytes": 104815
+      }
+    ],
+    "notes": [
+      "Use public Chotot/Nha Tot JSON API; category cg=1000 is real estate."
+    ],
+    "started_at": "2026-05-20T15:55:07.767757+00:00",
+    "finished_at": "2026-05-20T15:56:58.811674+00:00"
+  },
+  {
+    "source": "alonhadat",
+    "requested_limit": 150,
+    "collected": 150,
+    "status": "ok",
+    "method": "html",
+    "urls_tested": [
+      {
+        "url": "https://alonhadat.com.vn/can-ban-nha-dat",
+        "status_code": 200,
+        "bytes": 110123
+      },
+      {
+        "url": "https://alonhadat.com.vn/can-ban-nha-dat/ha-noi",
+        "status_code": 200,
+        "bytes": 120212
+      },
+      {
+        "url": "https://alonhadat.com.vn/can-ban-nha-dat/ho-chi-minh",
+        "status_code": 200,
+        "bytes": 119509
+      },
+      {
+        "url": "https://alonhadat.com.vn/can-ban-nha-dat/da-nang",
+        "status_code": 200,
+        "bytes": 115994
+      },
+      {
+        "url": "https://alonhadat.com.vn/can-ban-nha-dat/binh-duong",
+        "status_code": 200,
+        "bytes": 114080
+      },
+      {
+        "url": "https://alonhadat.com.vn/can-ban-nha-dat/dong-nai",
+        "status_code": 200,
+        "bytes": 114562
+      },
+      {
+        "url": "https://alonhadat.com.vn/can-ban-nha-dat/ba-ria-vung-tau",
+        "status_code": 200,
+        "bytes": 116693
+      },
+      {
+        "url": "https://alonhadat.com.vn/can-ban-nha-dat/quang-ninh",
+        "status_code": 200,
+        "bytes": 117034
+      },
+      {
+        "url": "https://alonhadat.com.vn/can-ban-nha-dat/khanh-hoa",
+        "status_code": 200,
+        "bytes": 114275
+      }
+    ],
+    "notes": [
+      "Parse HTML article.property-item; source exposes schema.org fields.",
+      "Numeric pagination may trigger user verification, so the module samples public regional listing pages."
+    ],
+    "started_at": "2026-05-20T15:55:07.767757+00:00",
+    "finished_at": "2026-05-20T15:57:10.835743+00:00"
+  },
+  {
+    "source": "muaban",
+    "requested_limit": 150,
+    "collected": 0,
+    "status": "blocked_or_no_records",
+    "method": "html_or_jina_if_available",
+    "urls_tested": [
+      {
+        "url": "https://muaban.net/bat-dong-san",
+        "status_code": 403,
+        "bytes": 5586,
+        "mode": "direct"
+      },
+      {
+        "url": "https://muaban.net/bat-dong-san/ban-nha",
+        "status_code": 403,
+        "bytes": 5631,
+        "mode": "direct"
+      },
+      {
+        "url": "https://api.muaban.net/v1/listing?limit=20",
+        "status_code": 403,
+        "bytes": 5632,
+        "mode": "direct"
+      },
+      {
+        "url": "https://muaban.net/api/listing?limit=20",
+        "status_code": 403,
+        "bytes": 5631,
+        "mode": "direct"
+      },
+      {
+        "url": "https://r.jina.ai/http://r.jina.ai/http://https://muaban.net/bat-dong-san",
+        "status_code": 200,
+        "bytes": 21576,
+        "mode": "jina"
+      },
+      {
+        "url": "https://r.jina.ai/http://r.jina.ai/http://https://muaban.net/bat-dong-san/ban-nha",
+        "status_code": 200,
+        "bytes": 10872,
+        "mode": "jina"
+      }
+    ],
+    "notes": [
+      "Direct HTML and candidate API endpoints returned Cloudflare 403 in this workspace.",
+      "r.jina.ai fallback returned only category/article text for tested URLs, not listing cards.",
+      "Module keeps Muaban source configured, but does not fabricate records when public listing data is blocked."
+    ],
+    "started_at": "2026-05-20T15:55:07.767757+00:00",
+    "finished_at": "2026-05-20T15:57:18.924068+00:00"
+  },
+  {
+    "source": "mogi",
+    "requested_limit": 150,
+    "collected": 150,
+    "status": "ok",
+    "method": "html",
+    "urls_tested": [
+      {
+        "url": "https://mogi.vn/mua-nha-dat",
+        "status_code": 200,
+        "bytes": 69436
+      },
+      {
+        "url": "https://mogi.vn/mua-nha-dat?cp=2",
+        "status_code": 200,
+        "bytes": 62442
+      },
+      {
+        "url": "https://mogi.vn/mua-nha-dat?cp=3",
+        "status_code": 200,
+        "bytes": 63183
+      },
+      {
+        "url": "https://mogi.vn/mua-nha-dat?cp=4",
+        "status_code": 200,
+        "bytes": 63099
+      },
+      {
+        "url": "https://mogi.vn/mua-nha-dat?cp=5",
+        "status_code": 200,
+        "bytes": 63020
+      },
+      {
+        "url": "https://mogi.vn/mua-nha-dat?cp=6",
+        "status_code": 200,
+        "bytes": 62808
+      },
+      {
+        "url": "https://mogi.vn/mua-nha-dat?cp=7",
+        "status_code": 200,
+        "bytes": 62930
+      },
+      {
+        "url": "https://mogi.vn/mua-nha-dat?cp=8",
+        "status_code": 200,
+        "bytes": 63377
+      },
+      {
+        "url": "https://mogi.vn/mua-nha-dat?cp=9",
+        "status_code": 200,
+        "bytes": 63417
+      },
+      {
+        "url": "https://mogi.vn/mua-nha-dat?cp=10",
+        "status_code": 200,
+        "bytes": 63299
+      }
+    ],
+    "notes": [
+      "Parse HTML div.prop-info; fields available: title, address, attrs, price."
+    ],
+    "started_at": "2026-05-20T15:55:07.767757+00:00",
+    "finished_at": "2026-05-20T15:57:30.387401+00:00"
+  }
+]

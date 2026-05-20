@@ -1,0 +1,281 @@
+{
+  "generated_at": "2026-05-20T15:36:55.678109+00:00",
+  "total_records": 195,
+  "sources": {
+    "batdongsan": {
+      "records": 45,
+      "status": "partial",
+      "method": "jina_markdown_fallback",
+      "field_fill": {
+        "title": {
+          "count": 45,
+          "rate": 1.0
+        },
+        "price_text": {
+          "count": 35,
+          "rate": 0.7778
+        },
+        "price_vnd": {
+          "count": 31,
+          "rate": 0.6889
+        },
+        "area_m2": {
+          "count": 40,
+          "rate": 0.8889
+        },
+        "address": {
+          "count": 7,
+          "rate": 0.1556
+        },
+        "province": {
+          "count": 7,
+          "rate": 0.1556
+        },
+        "district": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "property_type": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "posted_at": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "posted_date": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "url": {
+          "count": 45,
+          "rate": 1.0
+        },
+        "description": {
+          "count": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "nhatot": {
+      "records": 50,
+      "status": "ok",
+      "method": "chotot_public_api",
+      "field_fill": {
+        "title": {
+          "count": 50,
+          "rate": 1.0
+        },
+        "price_text": {
+          "count": 50,
+          "rate": 1.0
+        },
+        "price_vnd": {
+          "count": 50,
+          "rate": 1.0
+        },
+        "area_m2": {
+          "count": 50,
+          "rate": 1.0
+        },
+        "address": {
+          "count": 50,
+          "rate": 1.0
+        },
+        "province": {
+          "count": 50,
+          "rate": 1.0
+        },
+        "district": {
+          "count": 50,
+          "rate": 1.0
+        },
+        "property_type": {
+          "count": 50,
+          "rate": 1.0
+        },
+        "posted_at": {
+          "count": 50,
+          "rate": 1.0
+        },
+        "posted_date": {
+          "count": 50,
+          "rate": 1.0
+        },
+        "url": {
+          "count": 50,
+          "rate": 1.0
+        },
+        "description": {
+          "count": 50,
+          "rate": 1.0
+        }
+      }
+    },
+    "alonhadat": {
+      "records": 50,
+      "status": "ok",
+      "method": "html",
+      "field_fill": {
+        "title": {
+          "count": 50,
+          "rate": 1.0
+        },
+        "price_text": {
+          "count": 50,
+          "rate": 1.0
+        },
+        "price_vnd": {
+          "count": 50,
+          "rate": 1.0
+        },
+        "area_m2": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "address": {
+          "count": 50,
+          "rate": 1.0
+        },
+        "province": {
+          "count": 50,
+          "rate": 1.0
+        },
+        "district": {
+          "count": 50,
+          "rate": 1.0
+        },
+        "property_type": {
+          "count": 50,
+          "rate": 1.0
+        },
+        "posted_at": {
+          "count": 50,
+          "rate": 1.0
+        },
+        "posted_date": {
+          "count": 50,
+          "rate": 1.0
+        },
+        "url": {
+          "count": 50,
+          "rate": 1.0
+        },
+        "description": {
+          "count": 50,
+          "rate": 1.0
+        }
+      }
+    },
+    "muaban": {
+      "records": 0,
+      "status": "blocked_or_no_records",
+      "method": "html_or_jina_if_available",
+      "field_fill": {
+        "title": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "price_text": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "price_vnd": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "area_m2": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "address": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "province": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "district": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "property_type": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "posted_at": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "posted_date": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "url": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "description": {
+          "count": 0,
+          "rate": 0.0
+        }
+      }
+    },
+    "mogi": {
+      "records": 50,
+      "status": "ok",
+      "method": "html",
+      "field_fill": {
+        "title": {
+          "count": 50,
+          "rate": 1.0
+        },
+        "price_text": {
+          "count": 50,
+          "rate": 1.0
+        },
+        "price_vnd": {
+          "count": 50,
+          "rate": 1.0
+        },
+        "area_m2": {
+          "count": 50,
+          "rate": 1.0
+        },
+        "address": {
+          "count": 50,
+          "rate": 1.0
+        },
+        "province": {
+          "count": 50,
+          "rate": 1.0
+        },
+        "district": {
+          "count": 50,
+          "rate": 1.0
+        },
+        "property_type": {
+          "count": 50,
+          "rate": 1.0
+        },
+        "posted_at": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "posted_date": {
+          "count": 0,
+          "rate": 0.0
+        },
+        "url": {
+          "count": 50,
+          "rate": 1.0
+        },
+        "description": {
+          "count": 0,
+          "rate": 0.0
+        }
+      }
+    }
+  }
+}

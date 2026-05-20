@@ -1,0 +1,56 @@
+[
+  {
+    "source": "homedy",
+    "requested_limit": 150,
+    "collected": 144,
+    "status": "partial",
+    "method": "html",
+    "urls_tested": [
+      {
+        "url": "https://homedy.com/ban-nha-dat",
+        "status_code": 200,
+        "bytes": 460383
+      },
+      {
+        "url": "https://homedy.com/ban-nha-dat/p2",
+        "status_code": 200,
+        "bytes": 461216
+      },
+      {
+        "url": "https://homedy.com/ban-nha-dat/p3",
+        "status_code": 200,
+        "bytes": 461587
+      },
+      {
+        "url": "https://homedy.com/ban-nha-dat/p4",
+        "status_code": 200,
+        "bytes": 460532
+      },
+      {
+        "url": "https://homedy.com/ban-nha-dat/p5",
+        "status_code": 200,
+        "bytes": 460912
+      },
+      {
+        "url": "https://homedy.com/ban-nha-dat/p6",
+        "status_code": 200,
+        "bytes": 459287
+      },
+      {
+        "url": "https://homedy.com/ban-nha-dat/p7",
+        "status_code": 200,
+        "bytes": 459026
+      },
+      {
+        "url": "https://homedy.com/ban-nha-dat/p8",
+        "status_code": 200,
+        "bytes": 459428
+      }
+    ],
+    "notes": [
+      "Parse public HTML div.product-item; fields available: source id, title, price, area, address, posted time."
+    ],
+    "started_at": "2026-05-20T16:25:06.703114+00:00",
+    "finished_at": "2026-05-20T16:25:16.735019+00:00"
+  }
+]

@@ -2,11 +2,12 @@ from __future__ import annotations
 
 import argparse
 import csv
+import hashlib
 import json
 import re
 import time
 from dataclasses import asdict, dataclass
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Tuple
 from urllib.parse import urljoin
@@ -23,6 +24,8 @@ USER_AGENT = (
 )
 
 SCHEMA_FIELDS = [
+    "listing_id",
+    "content_hash",
     "source",
     "title",
     "price_text",
@@ -33,6 +36,8 @@ SCHEMA_FIELDS = [
     "district",
     "property_type",
     "posted_at",
+    "posted_date",
+    "posted_week",
     "url",
     "description",
     "scraped_at",
@@ -48,6 +53,8 @@ QUALITY_FIELDS = [
     "district",
     "property_type",
     "posted_at",
+    "posted_date",
+    "posted_week",
     "url",
     "description",
 ]
@@ -57,6 +64,8 @@ QUALITY_FIELDS = [
 class Listing:
     source: str
     title: str
+    listing_id: str = ""
+    content_hash: str = ""
     price_text: str = ""
     price_vnd: Optional[int] = None
     area_m2: Optional[float] = None
@@ -65,6 +74,8 @@ class Listing:
     district: str = ""
     property_type: str = ""
     posted_at: str = ""
+    posted_date: str = ""
+    posted_week: str = ""
     url: str = ""
     description: str = ""
     scraped_at: str = ""
@@ -112,6 +123,83 @@ def parse_vnd(text: str) -> Optional[int]:
 
     digits = re.sub(r"\D", "", normalized)
     return int(digits) if digits else None
+
+
+def stable_hash(*parts: object, length: int = 16) -> str:
+    text = "|".join(clean_text(part).lower() for part in parts if part not in ("", None))
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()[:length]
+
+
+def extract_listing_id(source: str, url: str, fallback_hash: str) -> str:
+    if url:
+        match = re.search(r"(?:id|[-/])(\d{5,})(?:\.html?|$|-)", url, re.I)
+        if match:
+            return f"{source}:{match.group(1)}"
+        return f"{source}:{stable_hash(url)}"
+    return f"{source}:{fallback_hash}"
+
+
+def normalize_posted_at(value: object) -> Tuple[str, str]:
+    if value in ("", None):
+        return "", ""
+    if isinstance(value, (int, float)):
+        timestamp = float(value)
+        if timestamp > 10_000_000_000:
+            timestamp = timestamp / 1000
+        dt = datetime.fromtimestamp(timestamp, tz=timezone.utc)
+        return dt.isoformat(), dt.date().isoformat()
+
+    text = clean_text(value)
+    lowered = text.lower()
+    local_today = datetime.now(timezone(timedelta(hours=7))).date()
+    if "hôm nay" in lowered or "hom nay" in lowered:
+        return text, local_today.isoformat()
+    if "hôm qua" in lowered or "hom qua" in lowered:
+        return text, (local_today - timedelta(days=1)).isoformat()
+    relative_days = re.search(r"(\d+)\s*ngày\s*trước", lowered)
+    if relative_days:
+        return text, (local_today - timedelta(days=int(relative_days.group(1)))).isoformat()
+    relative_weeks = re.search(r"(\d+)\s*tuần\s*trước", lowered)
+    if relative_weeks:
+        return text, (local_today - timedelta(days=int(relative_weeks.group(1)) * 7)).isoformat()
+    relative_months = re.search(r"(\d+)\s*tháng\s*trước", lowered)
+    if relative_months:
+        return text, (local_today - timedelta(days=int(relative_months.group(1)) * 30)).isoformat()
+    date_match = re.search(r"\b(20\d{2}-\d{2}-\d{2})\b", text)
+    if date_match:
+        return text, date_match.group(1)
+
+    try:
+        dt = datetime.fromisoformat(text.replace("Z", "+00:00"))
+        return text, dt.date().isoformat()
+    except ValueError:
+        return text, ""
+
+
+def iso_week_from_date(value: str) -> str:
+    if not value:
+        return ""
+    try:
+        year, week, _ = datetime.fromisoformat(value).date().isocalendar()
+        return f"{year}-W{week:02d}"
+    except ValueError:
+        return ""
+
+
+def enrich_listing(item: Listing) -> Listing:
+    item.posted_at, item.posted_date = normalize_posted_at(item.posted_at)
+    item.posted_week = iso_week_from_date(item.posted_date)
+    item.content_hash = stable_hash(
+        item.source,
+        item.title,
+        item.price_text,
+        item.area_m2,
+        item.address,
+        item.province,
+        item.district,
+    )
+    item.listing_id = item.listing_id or extract_listing_id(item.source, item.url, item.content_hash)
+    return item
 
 
 class HttpClient:
@@ -167,6 +255,8 @@ class RealEstateScraper:
             return self.scrape_batdongsan()
         if source_key == "muaban":
             return self.scrape_muaban()
+        if source_key == "homedy":
+            return self.scrape_homedy()
         raise ValueError(f"Unknown source: {source_key}")
 
     def scrape_alonhadat(self) -> Tuple[List[Listing], SourceResult]:
@@ -241,6 +331,7 @@ class RealEstateScraper:
                     continue
                 attrs = [clean_text(li.get_text(" ", strip=True)) for li in item.select(".prop-attr li")]
                 address = clean_text(item.select_one(".prop-addr").get_text(" ", strip=True) if item.select_one(".prop-addr") else "")
+                posted_node = item.select_one("time[datetime], .prop-date, .prop-created, .date")
                 district, province = self._split_address(address)
                 url_abs = link["href"] if link["href"].startswith("http") else urljoin(config["base_url"], link["href"])
                 listings.append(
@@ -254,7 +345,7 @@ class RealEstateScraper:
                         province=province,
                         district=district,
                         property_type=self._mogi_type_from_url(url_abs),
-                        posted_at="",
+                        posted_at=posted_node.get("datetime", "") if posted_node and posted_node.get("datetime") else clean_text(posted_node.get_text(" ", strip=True) if posted_node else ""),
                         url=url_abs,
                         description="",
                         scraped_at=self.scraped_at,
@@ -295,6 +386,7 @@ class RealEstateScraper:
                 ward = clean_text(ad.get("ward_name") or ad.get("ward_name_v3"))
                 address = ", ".join(x for x in [ward, district, province] if x)
                 ad_id = ad.get("ad_id") or ad.get("list_id")
+                posted_value = ad.get("list_time") or ad.get("date")
                 listings.append(
                     Listing(
                         source="nhatot",
@@ -306,7 +398,7 @@ class RealEstateScraper:
                         province=province,
                         district=district,
                         property_type=clean_text(ad.get("category_name") or ad.get("land_type")),
-                        posted_at=str(ad.get("date") or ad.get("list_time") or ""),
+                        posted_at=posted_value,
                         url=f"https://www.nhatot.com/{ad_id}.htm" if ad_id else "",
                         description=clean_text(ad.get("body")),
                         scraped_at=self.scraped_at,
@@ -402,6 +494,58 @@ class RealEstateScraper:
         listings = dedupe_listings(listings)[: self.limit]
         return listings, self._result("muaban", listings, tested, notes)
 
+    def scrape_homedy(self) -> Tuple[List[Listing], SourceResult]:
+        config = SOURCES["homedy"]
+        listings: List[Listing] = []
+        tested = []
+        notes = ["Parse public HTML div.product-item; fields available: source id, title, price, area, address, posted time."]
+
+        for url in config["start_urls"]:
+            response = self.client.get(url)
+            tested.append({"url": url, "status_code": response.status_code, "bytes": len(response.text)})
+            if response.status_code != 200:
+                continue
+            soup = BeautifulSoup(response.text, "html.parser")
+            for item in soup.select("div.product-item"):
+                link = item.select_one("a.title[href]") or item.select_one("a.thumb-image[href]")
+                title = clean_text(link.get("title") if link and link.get("title") else link.get_text(" ", strip=True) if link else "")
+                if not title or not link:
+                    continue
+                price_text = clean_text(item.select_one(".price").get_text(" ", strip=True) if item.select_one(".price") else "")
+                area_text = clean_text(item.select_one(".acreage").get_text(" ", strip=True) if item.select_one(".acreage") else "")
+                address_node = item.select_one(".address")
+                address = clean_text(address_node.get("title") if address_node and address_node.get("title") else address_node.get_text(" ", strip=True) if address_node else "")
+                district, province = self._split_address(address)
+                posted_node = item.select_one(".time")
+                save_node = item.select_one("[data-id]")
+                homedy_id = clean_text(save_node.get("data-id") if save_node else "")
+                url_abs = urljoin(config["base_url"], link["href"])
+                listings.append(
+                    Listing(
+                        source="homedy",
+                        title=title,
+                        listing_id=f"homedy:{homedy_id}" if homedy_id else "",
+                        price_text=price_text,
+                        price_vnd=parse_vnd(price_text),
+                        area_m2=parse_area(area_text),
+                        address=address,
+                        province=province,
+                        district=district,
+                        property_type=self._homedy_type_from_url(url_abs),
+                        posted_at=clean_text(posted_node.get_text(" ", strip=True) if posted_node else ""),
+                        url=url_abs,
+                        description=clean_text(item.select_one(".description").get_text(" ", strip=True) if item.select_one(".description") else ""),
+                        scraped_at=self.scraped_at,
+                    )
+                )
+                if len(dedupe_listings(listings)) >= self.limit:
+                    break
+            if len(dedupe_listings(listings)) >= self.limit:
+                break
+
+        listings = dedupe_listings(listings)[: self.limit]
+        return listings, self._result("homedy", listings, tested, notes)
+
     def _parse_batdongsan_line(self, line: str) -> Optional[Listing]:
         url_match = re.search(r"\]\((https://batdongsan\.com\.vn/[^)\s]+)(?:\s+\"([^\"]+)\")?", line)
         if not url_match:
@@ -459,6 +603,10 @@ class RealEstateScraper:
         match = re.search(r"/(mua-[^/]+)/", url)
         return match.group(1) if match else ""
 
+    def _homedy_type_from_url(self, url: str) -> str:
+        match = re.search(r"/(ban-[^/]+?)(?:-[a-z]+-|/)", url)
+        return match.group(1) if match else "ban-nha-dat"
+
     def _split_address(self, address: str) -> Tuple[str, str]:
         parts = [p.strip() for p in address.split(",") if p.strip()]
         if len(parts) >= 2:
@@ -486,7 +634,8 @@ def dedupe_listings(listings: List[Listing]) -> List[Listing]:
     seen = set()
     unique: List[Listing] = []
     for item in listings:
-        key = item.url or f"{item.source}:{item.title}:{item.address}"
+        enrich_listing(item)
+        key = item.listing_id or item.content_hash or item.url or f"{item.source}:{item.title}:{item.address}"
         if key in seen:
             continue
         seen.add(key)
